@@ -1,0 +1,24 @@
+- hosts: ansibleServer
+  become: yes
+  gather_facts: yes
+  vars:
+    packages:
+      - htop
+      - tree
+      - net-tools
+
+  tasks:
+    - name: Install packages if they are not already installed
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+      when: ansible_facts.packages[item] is not defined
+      register: install_result
+
+    - name: Installation debug
+      debug:
+        msg: "Installed {{ item }} (item number {{ idx }})"
+      loop: "{{ packages }}"
+      loop_control:
+        index_var: idx

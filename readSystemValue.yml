@@ -1,0 +1,46 @@
+
+- name: Read basic system information
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Get hostname
+      command: hostname
+      register: hn
+
+    - debug:
+        msg: "Hostname: {{ hn.stdout }}"
+
+    - name: Get OS release
+      command: cat /etc/os-release
+      register: os
+
+    - debug:
+        msg: "{{ os.stdout_lines }}"
+
+    - name: Get CPU info
+      command: cat /proc/cpuinfo
+      register: cpu
+
+    - debug:
+        msg: "CPU: {{ cpu.stdout_lines[0] }}"
+
+    - name: Get memory info
+      command: free -m
+      register: mem
+
+    - debug:
+        msg: "{{ mem.stdout_lines }}"
+
+    - name: Get disk info
+      command: df -h /
+      register: disk
+
+    - debug:
+        msg: "{{ disk.stdout_lines }}"
+
+    - name: Get uptime
+      command: uptime -p
+      register: up
+
+    - debug:
+        msg: "Uptime: {{ up.stdout }}"
